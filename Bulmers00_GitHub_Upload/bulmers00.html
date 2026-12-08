@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bulmers 0.0 · Digital Wine Media</title>
+<style>
+@font-face{font-family:'Archivo Black';src:url(bulmers00/fonts/archivo-black-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:'Space Mono';src:url(bulmers00/fonts/space-mono-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:'Space Mono';src:url(bulmers00/fonts/space-mono-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:block}
+@font-face{font-family:'Inter';src:url(bulmers00/fonts/inter-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:'Inter';src:url(bulmers00/fonts/inter-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:block}
+html,body{margin:0;height:100%;background:#0c0c0c;overflow:hidden}
+*{box-sizing:border-box}
+#stage{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+section.slide{position:absolute;inset:0;width:1920px;height:1080px;display:none;overflow:hidden}
+section.slide.on{display:flex;animation:slidein 500ms ease-out both}
+@keyframes slidein{from{opacity:0}}
+x-shape{display:block;border-radius:50%}
+.vidstill{display:none}
+.frame video{width:257px;height:457px;object-fit:cover;border-radius:6px;display:block}
+p,h1,h2,h3{margin-top:0}
+#ui{position:fixed;right:20px;bottom:16px;font:13px 'Space Mono',monospace;color:#8a867d;z-index:9;user-select:none}
+#ui button{background:none;border:1px solid #33322f;color:#ede7d9;font:inherit;padding:6px 12px;margin-left:6px;cursor:pointer;border-radius:4px}
+#ui button:hover{border-color:#d7ff3d;color:#d7ff3d}
+section {
+  padding: 128px 128px 160px;
+  background: #0c0c0c;
+  color: #ede7d9;
+  font-family: 'Inter', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+section.light { background: #ede7d9; color: #0c0c0c; }
+section.acid { background: #d7ff3d; color: #0c0c0c; }
+
+.eyebrow {
+  font-family: 'Space Mono', 'Courier New', monospace;
+  font-size: 24px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #d7ff3d;
+  margin: 0 0 32px;
+}
+.light .eyebrow { color: #b3241b; }
+.acid .eyebrow { color: #0c0c0c; }
+
+h1 {
+  font-family: 'Archivo Black', Arial, sans-serif;
+  font-weight: 400;
+  font-size: 160px;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin: 0;
+  animation: rise 700ms ease-out both;
+}
+h2 {
+  font-family: 'Archivo Black', Arial, sans-serif;
+  font-weight: 400;
+  font-size: 72px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin: 0 0 48px;
+  animation: rise 600ms ease-out both;
+}
+h3 {
+  font-family: 'Archivo Black', Arial, sans-serif;
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.15;
+  margin: 0 0 16px;
+}
+p { font-size: 32px; line-height: 1.4; margin: 0; }
+.lede { font-size: 44px; line-height: 1.3; }
+.dim { color: #b9b4a8; }
+.light .dim { color: #3a3936; }
+.small { font-size: 24px; line-height: 1.45; }
+.mono { font-family: 'Space Mono', 'Courier New', monospace; }
+.acidtext { color: #d7ff3d; }
+.red { color: #ff3b30; }
+
+.footer {
+  position: absolute;
+  left: 128px;
+  bottom: 64px;
+  width: 1664px;
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Space Mono', 'Courier New', monospace;
+  font-size: 24px;
+  letter-spacing: 0.08em;
+  color: #8a867d;
+}
+.light .footer { color: #5c5a55; }
+.acid .footer { color: #0c0c0c; }
+
+/* viewfinder corners, the DWM mark */
+.vf {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  border-color: #d7ff3d;
+  border-style: solid;
+  border-width: 0;
+}
+.vf.tl { left: 64px; top: 64px; border-top-width: 5px; border-left-width: 5px; }
+.vf.tr { left: 1784px; top: 64px; border-top-width: 5px; border-right-width: 5px; }
+.vf.bl { left: 64px; top: 944px; border-bottom-width: 5px; border-left-width: 5px; }
+.vf.br { left: 1784px; top: 944px; border-bottom-width: 5px; border-right-width: 5px; }
+.dot { position: absolute; width: 28px; height: 28px; }
+
+.spacer { flex: 1; }
+
+/* cards */
+.row { display: flex; gap: 32px; }
+.card {
+  flex: 1;
+  border-top: 5px solid #d7ff3d;
+  padding: 32px 0 0;
+}
+.light .card { border-top-color: #0c0c0c; }
+.card .num {
+  font-family: 'Space Mono', 'Courier New', monospace;
+  font-size: 24px;
+  color: #d7ff3d;
+  margin: 0 0 16px;
+}
+.light .card .num { color: #b3241b; }
+.card .body { font-size: 24px; line-height: 1.45; color: #b9b4a8; }
+.light .card .body { color: #3a3936; }
+.acid .card { border-top-color: #0c0c0c; }
+.acid .card .num { color: #0c0c0c; }
+.acid .card .body { color: #2a2c14; }
+.card .big {
+  font-family: 'Archivo Black', Arial, sans-serif;
+  font-size: 72px;
+  line-height: 1.0;
+  margin: 0 0 24px;
+}
+.note {
+  font-size: 24px;
+  line-height: 1.45;
+  border-left: 5px solid #ff3b30;
+  padding: 4px 0 4px 28px;
+  color: #b9b4a8;
+}
+.light .note { color: #3a3936; }
+
+/* numbered rule list */
+.rules { display: flex; flex-direction: column; }
+.rule {
+  display: flex;
+  gap: 40px;
+  padding: 22px 0;
+  border-top: 2px solid #33322f;
+}
+.light .rule { border-top-color: #c9c2b2; }
+.rule .num {
+  font-family: 'Space Mono', 'Courier New', monospace;
+  font-size: 24px;
+  color: #d7ff3d;
+  width: 64px;
+  flex: none;
+  padding-top: 6px;
+}
+.light .rule .num { color: #b3241b; }
+.rule .txt { font-size: 32px; line-height: 1.35; }
+.rule .txt .dim { font-size: 24px; }
+
+/* shot list tables */
+table.shots { width: 1664px; border-collapse: collapse; }
+.shots th {
+  font-family: 'Space Mono', 'Courier New', monospace;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #d7ff3d;
+  text-align: left;
+  padding: 0 20px 16px 0;
+  border-bottom: 3px solid #d7ff3d;
+}
+.light .shots th { color: #b3241b; border-bottom-color: #0c0c0c; }
+.shots td {
+  font-size: 24px;
+  line-height: 1.3;
+  padding: 13px 20px 13px 0;
+  border-bottom: 1px solid #33322f;
+  vertical-align: top;
+}
+.light .shots td { border-bottom-color: #c9c2b2; }
+.shots td.n { font-family: 'Space Mono', 'Courier New', monospace; color: #d7ff3d; width: 72px; }
+.light .shots td.n { color: #b3241b; }
+.shots td.f { font-weight: 600; width: 300px; }
+.shots td.s { color: #b9b4a8; width: 400px; }
+.light .shots td.s { color: #3a3936; }
+.shots tr.mc td { background: #1c1d10; }
+.shots tr.mc td.f { color: #d7ff3d; }
+
+/* script */
+.line { display: flex; gap: 48px; padding: 18px 0; border-top: 2px solid #33322f; }
+.line .who {
+  font-family: 'Space Mono', 'Courier New', monospace;
+  font-size: 24px;
+  color: #d7ff3d;
+  width: 220px;
+  flex: none;
+  padding-top: 10px;
+  letter-spacing: 0.08em;
+}
+.line .say { font-family: 'Archivo Black', Arial, sans-serif; font-size: 44px; line-height: 1.2; }
+.line .dir { font-size: 24px; color: #b9b4a8; line-height: 1.4; padding-top: 12px; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+}
+.fadein { animation: fade 900ms ease-out 450ms both; }
+@keyframes fade { from { opacity: 0; } }
+
+/* storyboard */
+.board { display: flex; gap: 24px; }
+.frame { width: 257px; flex: none; display: flex; flex-direction: column; }
+.frame img { width: 257px; height: 457px; object-fit: cover; border-radius: 6px; }
+.frame .fnum {
+  font-family: 'Space Mono', 'Courier New', monospace;
+  font-size: 24px;
+  color: #d7ff3d;
+  margin: 18px 0 4px;
+}
+.frame .flabel { font-size: 24px; line-height: 1.3; color: #ede7d9; }
+.board > .frame:nth-child(1) { animation: fadeUp 700ms cubic-bezier(.2,.8,.2,1) 300ms both; }
+.board > .frame:nth-child(2) { animation: fadeUp 700ms cubic-bezier(.2,.8,.2,1) 400ms both; }
+.board > .frame:nth-child(3) { animation: fadeUp 700ms cubic-bezier(.2,.8,.2,1) 500ms both; }
+.board > .frame:nth-child(4) { animation: fadeUp 700ms cubic-bezier(.2,.8,.2,1) 600ms both; }
+.board > .frame:nth-child(5) { animation: fadeUp 700ms cubic-bezier(.2,.8,.2,1) 700ms both; }
+.board > .frame:nth-child(6) { animation: fadeUp 700ms cubic-bezier(.2,.8,.2,1) 800ms both; }
+
+/* motion, staged arrival on every slide */
+@keyframes slideIn { from { opacity: 0; transform: translateX(-48px); } }
+@keyframes blurUp { from { opacity: 0; transform: translateY(56px); filter: blur(14px); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } }
+@keyframes snap { from { opacity: 0; transform: scale(1.8); } }
+@keyframes pop { from { opacity: 0; transform: scale(0.82); filter: blur(6px); } }
+
+.eyebrow { animation: slideIn 600ms cubic-bezier(.2,.8,.2,1) both; }
+h1 { animation: blurUp 900ms cubic-bezier(.2,.8,.2,1) 150ms both; }
+h2 { animation: blurUp 800ms cubic-bezier(.2,.8,.2,1) 120ms both; }
+.lede { animation: fadeUp 800ms cubic-bezier(.2,.8,.2,1) 380ms both; }
+.lede.fadein { animation: fadeUp 900ms cubic-bezier(.2,.8,.2,1) 450ms both; }
+table.shots { animation: fadeUp 800ms cubic-bezier(.2,.8,.2,1) 380ms both; }
+.note { animation: slideIn 700ms cubic-bezier(.2,.8,.2,1) 900ms both; }
+.footer { animation: fade 700ms ease-out 1000ms both; }
+
+.row > :nth-child(1) { animation: fadeUp 700ms cubic-bezier(.2,.8,.2,1) 450ms both; }
+.row > :nth-child(2) { animation: fadeUp 700ms cubic-bezier(.2,.8,.2,1) 580ms both; }
+.row > :nth-child(3) { animation: fadeUp 700ms cubic-bezier(.2,.8,.2,1) 710ms both; }
+.row > :nth-child(4) { animation: fadeUp 700ms cubic-bezier(.2,.8,.2,1) 840ms both; }
+.card .big { animation: pop 700ms cubic-bezier(.3,1.4,.5,1) 700ms both; }
+
+.rules > .rule:nth-child(1) { animation: slideIn 600ms cubic-bezier(.2,.8,.2,1) 400ms both; }
+.rules > .rule:nth-child(2) { animation: slideIn 600ms cubic-bezier(.2,.8,.2,1) 520ms both; }
+.rules > .rule:nth-child(3) { animation: slideIn 600ms cubic-bezier(.2,.8,.2,1) 640ms both; }
+.rules > .rule:nth-child(4) { animation: slideIn 600ms cubic-bezier(.2,.8,.2,1) 760ms both; }
+.rules > .rule:nth-child(5) { animation: slideIn 600ms cubic-bezier(.2,.8,.2,1) 880ms both; }
+
+.line:nth-child(1) { animation: slideIn 550ms cubic-bezier(.2,.8,.2,1) 350ms both; }
+.line:nth-child(2) { animation: slideIn 550ms cubic-bezier(.2,.8,.2,1) 450ms both; }
+.line:nth-child(3) { animation: slideIn 550ms cubic-bezier(.2,.8,.2,1) 550ms both; }
+.line:nth-child(4) { animation: slideIn 550ms cubic-bezier(.2,.8,.2,1) 650ms both; }
+.line:nth-child(5) { animation: slideIn 550ms cubic-bezier(.2,.8,.2,1) 750ms both; }
+.line:nth-child(6) { animation: slideIn 550ms cubic-bezier(.2,.8,.2,1) 850ms both; }
+.line:nth-child(7) { animation: slideIn 550ms cubic-bezier(.2,.8,.2,1) 950ms both; }
+.line:nth-child(8) { animation: slideIn 550ms cubic-bezier(.2,.8,.2,1) 1050ms both; }
+
+.vf { animation: snap 650ms cubic-bezier(.2,.8,.2,1) both; }
+.vf.tl { animation-delay: 0ms; }
+.vf.tr { animation-delay: 90ms; }
+.vf.bl { animation-delay: 180ms; }
+.vf.br { animation-delay: 270ms; }
+.dot { animation: fade 400ms ease-out 700ms both; }
+
+.beats { display: flex; gap: 28px; margin-top: 8px; }
+.beats .frame { width: 395px; }
+.beats .frame img { width: 395px; height: 510px; }
+.beats .frame .flabel { font-size: 22px; }
+.beats > .frame:nth-child(1) { animation: fadeUp 700ms cubic-bezier(.2,.8,.2,1) 300ms both; }
+.beats > .frame:nth-child(2) { animation: fadeUp 700ms cubic-bezier(.2,.8,.2,1) 450ms both; }
+.beats > .frame:nth-child(3) { animation: fadeUp 700ms cubic-bezier(.2,.8,.2,1) 600ms both; }
+.beats > .frame:nth-child(4) { animation: fadeUp 700ms cubic-bezier(.2,.8,.2,1) 750ms both; }
+
+@media print{
+ @page{size:1920px 1080px;margin:0}
+ html,body{height:auto;overflow:visible;background:none}
+ #ui{display:none}
+ .vid{display:none!important} .vidstill{display:block!important}
+ #stage{position:static;transform:none!important;width:1920px;height:auto}
+ section.slide{position:relative;display:flex!important;page-break-after:always;break-after:page;break-inside:avoid}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+
+}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+</style></head><body>
+<div id="stage">
+<section class="slide" id="cover" style="justify-content:flex-end" data-transition="fade">
+<div class="vf tl"></div>
+<div class="vf tr"></div>
+<div class="vf bl"></div>
+<div class="vf br"></div>
+<x-shape kind="ellipse" class="dot" style="background:#ff3b30;left:946px;top:526px"></x-shape>
+<p class="eyebrow">Digital Wine Media for Bulmers · Social treatment</p>
+<h1>Bulmers 0.0</h1>
+<p class="lede dim fadein" style="margin-top:40px;width:1300px">Three ideas for February. Felt, never said.</p>
+<div class="footer" style="left:176px;width:1568px"><span>DWM / DECEMBER 2026</span><span>SHOOT FEB 2027 · LIVE MARCH 2027</span></div>
+
+</section>
+<section id="brief" class="slide light" data-transition="fade">
+<p class="eyebrow">01 / The brief</p>
+<h2 style="width:1500px">Two years in, the idea has never had its own life on social.</h2>
+<p class="dim" style="width:1400px">Right now it runs as a ten second cutdown of the TV ad with paid behind it. The ask is content made through a creator’s own lens that lands one feeling: you can have a great night and still be ready for whatever tomorrow holds.</p>
+<div class="spacer"></div>
+<div class="row">
+<div class="card"><p class="num">AUDIENCE</p><h3>25 to 40</h3><p class="body">Socially confident, culturally engaged. The people who skip the night out to protect the morning.</p></div>
+<div class="card"><p class="num">PRODUCT</p><h3>On trade</h3><p class="body">The 330ml long neck and the new zero pint bottle. Bars only.</p></div>
+<div class="card"><p class="num">FEED</p><h3>One brand</h3><p class="body">Has to sit beside Sound of Cider and the Christmas work as if it came from the same hand.</p></div>
+</div>
+<div class="footer"><span>DWM / BULMERS 0.0</span><span>02</span></div>
+</section>
+<section class="slide" id="insight" style="justify-content:center" data-transition="fade">
+<p class="eyebrow">02 / The insight</p>
+<h1 style="font-size:120px;width:1600px">Every excuse not to go out is about tomorrow.</h1>
+<p class="lede dim fadein" style="margin-top:56px;width:1450px">The 10k. The sea swim. The class you’ve already paid for. People aren’t choosing a quiet night, they’re protecting a morning. Bulmers 0.0 takes the trade off away.</p>
+<p class="small dim" style="margin-top:40px;width:1300px">It’s the tension behind It’s Our Time: so busy being productive we stop showing up for each other. These ideas give people permission to do both.</p>
+<div class="footer"><span>DWM / BULMERS 0.0</span><span>03</span></div>
+</section>
+<section id="rules" class="slide light" data-transition="push">
+<p class="eyebrow">03 / The rules we shoot to</p>
+<h2>Built to clear Copyclear first time.</h2>
+<div class="row" style="gap:64px">
+<div class="rules" style="flex:1">
+<div class="rule"><span class="num">01</span><p class="txt">Never say the line.<br><span class="dim">Story, edit and humour carry the thought.</span></p></div>
+<div class="rule"><span class="num">02</span><p class="txt">0.0 on screen, first frame to last.<br><span class="dim">Mark and ABV visible throughout, per ASAI guidance in force since 3 August 2026.</span></p></div>
+<div class="rule"><span class="num">03</span><p class="txt">No original Bulmers in frame.<br><span class="dim">Every drink on every table is art directed. Showing both makes it alcohol marketing.</span></p></div>
+</div>
+<div class="rules" style="flex:1">
+<div class="rule"><span class="num">04</span><p class="txt">Over 25, and looks it.<br><span class="dim">Everyone drinking or playing a real part on camera.</span></p></div>
+<div class="rule"><span class="num">05</span><p class="txt">Copyclear in January, not March.<br><span class="dim">Scripts go for a sense check before we cast.</span></p></div>
+<div class="rule"><span class="num">06</span><p class="txt">On trade only.<br><span class="dim">Bars, the long neck and the zero pint bottle. No cans, no multipacks.</span></p></div>
+</div>
+</div>
+<div class="footer"><span>DWM / BULMERS 0.0</span><span>04</span></div>
+</section>
+<section id="ideas" class="slide acid" data-transition="fade">
+<p class="eyebrow">04 / Three ideas, one shoot</p>
+<h2 style="width:1500px">A hero film, a series or a run of reels. Each one stands on its own.</h2>
+<div class="spacer"></div>
+<div class="row" style="gap:48px">
+<div class="card"><p class="num">01 · HERO FILM · 60s</p><p class="big">The Call</p><p class="body">A mate in the pub, a friend staying in, one phone call. The night wins and so does the morning.</p></div>
+<div class="card"><p class="num">02 · SERIES · 5 × 15 to 20s</p><p class="big">Just the One</p><p class="body">Every excuse you’ve ever used, talked round in three words. Built to run weekly.</p></div>
+<div class="card"><p class="num">03 · REELS · 3 × 15s</p><p class="big">Great Night, Better Morning</p><p class="body">The whole film plays backwards, from the morning to the night that made it.</p></div>
+</div>
+<div class="footer"><span>DWM / BULMERS 0.0</span><span>05</span></div>
+</section>
+<section class="slide" id="call" data-transition="fade">
+<p class="eyebrow">Idea 01 / Hero film · working title</p>
+<h2 style="font-size:160px;line-height:0.95;margin-bottom:40px">The Call</h2>
+<p class="lede" style="width:1500px">Friday night. Aoife’s staying in, grip socks by the door, a Pilates class booked for the morning. Dara rings from the pub. One line later she’s in a taxi.</p>
+<div class="spacer"></div>
+<div class="row" style="gap:48px">
+<div class="card"><p class="num">FORMAT</p><p class="body">60s in 9:16, plus a 15s cutdown for paid. 16:9 on request.</p></div>
+<div class="card"><p class="num">THE ENGINE</p><p class="body">Two friends who genuinely slag each other. The laughs are written, not improvised.</p></div>
+<div class="card"><p class="num">THE TURN</p><p class="body">One match cut from the snug to the pillow at 07:00. The whole idea in a single edit.</p></div>
+</div>
+<p class="note" style="margin-top:40px">Shot as a short film, not faux reality: cast, scripted and lit. Nothing hinges on how it plays on the day.</p>
+<div class="footer"><span>DWM / BULMERS 0.0</span><span>06</span></div>
+</section>
+<section class="slide" id="call-script" data-transition="magic">
+<p class="eyebrow">01 / The Call · every line of dialogue</p>
+<h2>Eight lines. That’s the whole script.</h2>
+<div>
+<div class="line" style="padding:9px 0"><span class="who">DARA, V.O.</span><span class="say">“Where are you?”</span><span class="dir">calling from the pub</span></div>
+<div class="line" style="padding:9px 0"><span class="who">AOIFE</span><span class="say">“Staying in. Pilates at eight.”</span></div>
+<div class="line" style="padding:9px 0"><span class="who">DARA</span><span class="say">“Course you are. They do the zero here, you know.”</span></div>
+<div class="line" style="padding:9px 0"><span class="who">DARA</span><span class="say">“You’ve no excuse.”</span><span class="dir">after Aoife’s pause</span></div>
+<div class="line" style="padding:9px 0"><span class="who">AOIFE</span><span class="say">“Go on so.”</span><span class="dir">cutting him off</span></div>
+<div class="line" style="padding:9px 0"><span class="who">DARA</span><span class="say">“Not bad at all.”</span><span class="dir">orders two zeros, sips his</span></div>
+<div class="line" style="padding:9px 0"><span class="who">DARA, TEXT</span><span class="say">“Well?”</span><span class="dir">next morning. She replies with a selfie from the studio</span></div>
+<div class="line" style="padding:9px 0;border-bottom:2px solid #33322f"><span class="who">DARA, TEXT</span><span class="say acidtext">“Show off.”</span><span class="dir">end card</span></div>
+</div>
+<div class="footer"><span>DWM / BULMERS 0.0</span><span>07</span></div>
+
+</section>
+<section class="slide" id="board-1" data-transition="magic">
+<p class="eyebrow">01 / The Call · storyboard 1 of 3</p>
+<h2>Night. One call changes the plan.</h2>
+<div class="board">
+<div class="frame"><img src="bulmers00/frame01.jpg" alt="Aoife on the sofa in a cosy Dublin flat at night with a mug of tea, gym bag by the door"><p class="fnum">01</p><p class="flabel">The flat</p></div>
+<div class="frame"><img src="bulmers00/frame02.jpg" alt="Phone on the sofa with an incoming call from Dara"><p class="fnum">02</p><p class="flabel">Dara calling</p></div>
+<div class="frame"><img src="bulmers00/frame03.jpg" alt="Aoife answering the phone on the sofa, half smiling"><p class="fnum">03</p><p class="flabel">“Staying in.”</p></div>
+<div class="frame"><img src="bulmers00/frame04.jpg" alt="Dara at the pub bar on the phone with a Bulmers 0.0 bottle in front of him"><p class="fnum">04</p><p class="flabel">“They do the zero here.”</p></div>
+<div class="frame"><img src="bulmers00/frame05.jpg" alt="Bulmers 0.0 poured over ice into a pint glass on the bar"><p class="fnum">05</p><p class="flabel">The pour</p></div>
+<div class="frame"><img src="bulmers00/frame06.jpg" alt="Aoife pulling on her jacket in the hallway, keys in her mouth, front door open"><p class="fnum">06</p><p class="flabel">“Go on so.”</p></div>
+</div>
+<div class="footer"><span>DWM / BULMERS 0.0</span><span>STORYBOARD 1/3</span></div>
+</section>
+<section class="slide" id="board-2" data-transition="magic">
+<p class="eyebrow">01 / The Call · storyboard 2 of 3</p>
+<h2>The pub, then the match cut.</h2>
+<div class="board">
+<div class="frame"><img src="bulmers00/frame07.jpg" alt="Aoife in the back of a taxi at night, city lights on her face"><p class="fnum">07</p><p class="flabel">The taxi</p></div>
+<div class="frame"><img src="bulmers00/frame08.jpg" alt="Dara sipping cider over ice at the bar, two Bulmers 0.0 bottles beside him"><p class="fnum">08</p><p class="flabel">“Not bad at all.”</p></div>
+<div class="frame"><img src="bulmers00/frame09.jpg" alt="Dara handing Aoife a glass of cider over ice as she arrives, Bulmers 0.0 bottle on the table"><p class="fnum">09</p><p class="flabel">The handover</p></div>
+<div class="frame"><img src="bulmers00/frame10.jpg" alt="Aoife laughing with her head tipped back in a pub snug"><p class="fnum">10</p><p class="flabel">The snug</p></div>
+<div class="frame"><img src="bulmers00/frame11.jpg" alt="Aoife lying back on her pillow in morning sunlight, same framing as the laugh"><p class="fnum">11</p><p class="flabel">Match cut: the pillow</p></div>
+</div>
+<div class="footer"><span>DWM / BULMERS 0.0</span><span>STORYBOARD 2/3</span></div>
+</section>
+<section class="slide" id="board-3" data-transition="push">
+<p class="eyebrow">01 / The Call · storyboard 3 of 3</p>
+<h2>07:00. Fresh as anything.</h2>
+<div class="board">
+<div class="frame"><img src="bulmers00/frame12.jpg" alt="Hand switching off a 07:00 alarm on a bedside table in morning sun"><p class="fnum">12</p><p class="flabel">07:00</p></div>
+<div class="frame"><img src="bulmers00/frame13.jpg" alt="Aoife on a reformer in a sunlit Dublin Pilates studio"><p class="fnum">13</p><p class="flabel">Pilates at eight</p></div>
+<div class="frame"><img src="bulmers00/frame14.jpg" alt="Dara on his sofa with a coffee, texting Well?"><p class="fnum">14</p><p class="flabel">“Well?”</p></div>
+<div class="frame"><img src="bulmers00/frame15.jpg" alt="Phone showing Aoife's smug studio selfie with Show off typed underneath"><p class="fnum">15</p><p class="flabel">“Show off.”</p></div>
+<div class="frame"><img src="bulmers00/frame16.jpg" alt="Bulmers 0.0 bottle and a glass of cider over ice on a dark bar"><p class="fnum">16</p><p class="flabel">End card</p></div>
+</div>
+<div class="footer"><span>DWM / BULMERS 0.0</span><span>STORYBOARD 3/3</span></div>
+</section>
+<section class="slide" id="call-shots-1" data-transition="magic">
+<p class="eyebrow">01 / The Call · shot list 1 of 3 · the flat and the call</p>
+<h2>Night. One call changes the plan.</h2>
+<table class="shots">
+<tr><th>#</th><th>Frame</th><th>Action</th><th>Sound</th></tr>
+<tr><td class="n">01</td><td class="f">Wide, locked off</td><td>Aoife’s flat. Sofa, tea, gym bag packed, grip socks on top.</td><td class="s">TV low, kettle ticking</td></tr>
+<tr><td class="n">02</td><td class="f">Insert</td><td>Phone buzzing on the cushion. DARA on screen.</td><td class="s">Buzz cuts the room tone</td></tr>
+<tr><td class="n">03</td><td class="f">Close, Aoife</td><td>She answers. “Staying in. Pilates at eight.”</td><td class="s">Pub bleeding through the phone</td></tr>
+<tr><td class="n">04</td><td class="f">Medium close, Dara</td><td>At the bar, zero pint bottle in front of him, label to lens. “Course you are. They do the zero here, you know.”</td><td class="s">Full pub, warm</td></tr>
+<tr><td class="n">05</td><td class="f">Close, Aoife, hold</td><td>A pause. Dara: “You’ve no excuse.” She cuts him off: “Go on so.”</td><td class="s">Dead silence, then the pub floods in</td></tr>
+<tr class="mc"><td class="n">06</td><td class="f">Macro, the pour</td><td>Zero bottle opened and poured over ice. The signature shot, as in Sound of Cider.</td><td class="s">Cap, fizz, ice crack. Sound led</td></tr>
+</table>
+<div class="footer"><span>DWM / BULMERS 0.0</span><span>11</span></div>
+</section>
+<section class="slide" id="call-shots-2" data-transition="magic">
+<p class="eyebrow">01 / The Call · shot list 2 of 3 · the pub</p>
+<h2>She’s in. Then the match cut.</h2>
+<table class="shots">
+<tr><th>#</th><th>Frame</th><th>Action</th><th>Sound</th></tr>
+<tr><td class="n">07</td><td class="f">Handheld, quick cuts</td><td>Hoodie off, jacket on, keys, front door.</td><td class="s">Cut to the rhythm of the pour</td></tr>
+<tr><td class="n">08</td><td class="f">Taxi interior</td><td>Dublin lights sliding across the window.</td><td class="s">Indicator tick, city wash</td></tr>
+<tr><td class="n">09</td><td class="f">Close, Dara</td><td>Orders two zeros, sips his, small nod. “Not bad at all.”</td><td class="s">Barman laughs off camera</td></tr>
+<tr><td class="n">10</td><td class="f">Wide to medium</td><td>Aoife walks in. Dara turns from the corner and hands her the glass. No words. Cheers.</td><td class="s">Glasses touch</td></tr>
+<tr><td class="n">11</td><td class="f">Handheld, the snug</td><td>The night. Laughs, zero bottles on the table, Dara mid story.</td><td class="s">Room roar, one laugh rises out</td></tr>
+<tr class="mc"><td class="n">12</td><td class="f">MATCH CUT</td><td>Aoife’s head tips back laughing in the snug. Same frame, it lands on her pillow.</td><td class="s">The laugh cuts to silence</td></tr>
+</table>
+<p class="note" style="margin-top:32px">Every drink in the pub is a zero bottle or a soft drink, extras included.</p>
+<div class="footer"><span>DWM / BULMERS 0.0</span><span>12</span></div>
+</section>
+<section class="slide" id="call-shots-3" data-transition="push">
+<p class="eyebrow">01 / The Call · shot list 3 of 3 · the morning</p>
+<h2>07:00. Fresh as anything.</h2>
+<table class="shots">
+<tr><th>#</th><th>Frame</th><th>Action</th><th>Sound</th></tr>
+<tr><td class="n">13</td><td class="f">Insert</td><td>Phone alarm, 07:00. Her hand kills it on the first ring.</td><td class="s">One chime</td></tr>
+<tr><td class="n">14</td><td class="f">Close, Aoife</td><td>Eyes open. Clear. A small smile.</td><td class="s">Birds, morning room tone</td></tr>
+<tr><td class="n">15</td><td class="f">Close, low angle</td><td>Her bare foot stepping onto the reformer.</td><td class="s">The carriage sliding</td></tr>
+<tr><td class="n">16</td><td class="f">Wide, the studio</td><td>Morning light, a row of reformers, Aoife mid class and focused.</td><td class="s">Springs, the instructor’s count</td></tr>
+<tr><td class="n">17</td><td class="f">Phone POV</td><td>Front camera selfie after class, face only, smug grin, the class behind her.</td><td class="s">Shutter</td></tr>
+<tr><td class="n">18</td><td class="f">Dara’s sofa</td><td>Coffee, wide awake. Her studio selfie lands under “Well?”. He types “Show off.”</td><td class="s">Message tone, then quiet</td></tr>
+<tr class="mc"><td class="n">19</td><td class="f">End card</td><td>Zero pint bottle, Bulmers 0.0 mark, 0.0% ABV.</td><td class="s">Ice settling in the glass</td></tr>
+</table>
+<div class="footer"><span>DWM / BULMERS 0.0</span><span>13</span></div>
+</section>
+<section id="justone" class="slide light" data-transition="magic">
+<p class="eyebrow">Idea 02 / Series · 5 × 15 to 20s · 9:16</p>
+<h2 style="font-size:160px;line-height:0.95;margin-bottom:40px">Just the One</h2>
+<p class="lede" style="width:1500px;margin-bottom:36px">We all know the excuse. We all know the mate who talks you round. One excuse, three words, one morning. Every week.</p>
+<div class="spacer"></div>
+<div class="row" style="gap:40px">
+<div class="card"><p class="num">BEAT 01</p><h3>The excuse</h3><p class="body">A composed static frame, clean negative space. The excuse types on as a text and sits behind the subject, rotoscoped, then the shot plays on.</p></div>
+<div class="card"><p class="num">BEAT 02</p><h3>The line</h3><p class="body">At the bar, a zero bottle held up to camera. “Just the one.”</p></div>
+<div class="card"><p class="num">BEAT 03</p><h3>The cave</h3><p class="body">Hard cut. They’re there, mid laugh.</p></div>
+<div class="card"><p class="num">BEAT 04</p><h3>The morning</h3><p class="body">The thing they were protecting, done anyway. Tiny text names it.</p></div>
+</div>
+<p class="note" style="margin-top:24px">The joke is in the name. With a zero it really can be just the one, and it doesn’t matter if it isn’t. Room for Jailbird too: the public send in their excuses, the best ones get made.</p>
+<div class="footer"><span>DWM / BULMERS 0.0</span><span>14</span></div>
+</section>
+<section class="slide" id="justone-beats" data-transition="magic">
+<p class="eyebrow">02 / Just the One · how an episode plays · EP 01, The Padel</p>
+<h2>Four beats. Fifteen seconds.</h2>
+<div class="beats">
+<div class="frame"><img src="bulmers00/jto_excuse.jpg" style="object-position:50% 0%" alt="A woman in padel kit with her racquet on her shoulder, the words Padel at eight. Court's booked. in huge type behind her"><p class="fnum">BEAT 01</p><p class="flabel">The excuse. Text sits behind her.</p></div>
+<div class="frame"><img src="bulmers00/jto_line.jpg" style="object-position:50% 40%" alt="The same night at the bar, a woman holds a Bulmers 0.0 bottle up to camera with one finger raised"><p class="fnum">BEAT 02</p><p class="flabel">The line. Bottle to lens. “Just the one.”</p></div>
+<div class="frame"><img src="bulmers00/jto_cave.jpg" alt="Friends in a pub snug, a woman mid laugh with her head back, a Bulmers 0.0 bottle on the table"><p class="fnum">BEAT 03</p><p class="flabel">The cave. Hard cut, mid laugh.</p></div>
+<div class="frame"><img src="bulmers00/jto_padel.jpg" alt="The next morning, the same woman on the padel court in morning light, racquet on her shoulder"><p class="fnum">BEAT 04</p><p class="flabel">The morning. On court at eight anyway.</p></div>
+</div>
+<div class="footer"><span>DWM / BULMERS 0.0</span><span>15</span></div>
+</section>
+<section id="justone-eps" class="slide light" data-transition="push">
+<p class="eyebrow">02 / Just the One · episode slate</p>
+<h2>Five excuses, five mornings.</h2>
+<table class="shots">
+<tr><th>Ep</th><th>Title</th><th>The excuse, on screen</th><th>The morning</th></tr>
+<tr><td class="n">01</td><td class="f">The Padel</td><td>“Padel at eight. Court’s booked.”</td><td class="s">Behind the glass, first serve</td></tr>
+<tr><td class="n">02</td><td class="f">The Swim</td><td>“Sea swim at seven. I’m out.”</td><td class="s">In the water at the Forty Foot</td></tr>
+<tr><td class="n">03</td><td class="f">The In Laws</td><td>“Breakfast with his parents. I need to be sharp.”</td><td class="s">First to the table, charming them both</td></tr>
+<tr><td class="n">04</td><td class="f">The Flight</td><td>“Can’t. Flight at seven.”</td><td class="s">Departures at Dublin Airport, bag in hand, fresh</td></tr>
+<tr><td class="n">05</td><td class="f">The Plunge</td><td>“Cold plunge at half seven. Can’t.”</td><td class="s">Into the ice bath, breath held, grin</td></tr>
+</table>
+<p class="note" style="margin-top:32px">The In Laws and The Flight stop the series reading as a sport story. We’d ask Copyclear about the active ones in January, and the swim and plunge only work if it’s beyond doubt everyone was on zero.</p>
+<div class="footer"><span>DWM / BULMERS 0.0</span><span>16</span></div>
+</section>
+<section class="slide" id="justone-board" data-transition="magic">
+<p class="eyebrow">02 / Just the One · storyboard</p>
+<h2>One excuse, one morning. Every week.</h2>
+<div class="board">
+<div class="frame"><img src="bulmers00/jto_padel.jpg" alt="A woman in padel kit standing on a blue indoor padel court in morning light, racquet on her shoulder, clean wall above her"><p class="fnum">EP 01</p><p class="flabel">The Padel</p></div>
+<div class="frame"><img src="bulmers00/jto_swim.jpg" alt="A woman in a swim cap surfacing in the sea at sunrise, friends in dryrobes cheering behind her"><p class="fnum">EP 02</p><p class="flabel">The Swim</p></div>
+<div class="frame"><img src="bulmers00/jto_inlaws.jpg" alt="A man making his partner's parents laugh over brunch by the Liffey"><p class="fnum">EP 03</p><p class="flabel">The In Laws</p></div>
+<div class="frame"><img src="bulmers00/jto_flight.jpg" alt="A man walking through Dublin Airport departures at sunrise with a coffee and a carry on case"><p class="fnum">EP 04</p><p class="flabel">The Flight</p></div>
+<div class="frame"><img src="bulmers00/jto_plunge.jpg" style="object-position:50% 30%" alt="A woman grinning in an ice bath by the sea at sunrise"><p class="fnum">EP 05</p><p class="flabel">The Plunge</p></div>
+</div>
+<div class="footer"><span>DWM / BULMERS 0.0</span><span>17</span></div>
+</section>
+<section class="slide" id="gngm" data-transition="magic">
+<p class="eyebrow">Idea 03 / Reels · 3 × 15s · 9:16</p>
+<h2 style="font-size:104px;line-height:0.95;margin-bottom:40px;width:1150px">Great Night, Better Morning</h2>
+<p class="lede" style="width:1150px">The whole film plays backwards, every clip reversed at real speed. It opens on the morning win with “Better morning.” and walks back, shot by shot, to the night that made it: “Great night.”</p>
+<div class="spacer"></div>
+<div class="row" style="gap:40px;width:1150px">
+<div class="card"><p class="num">FORMAT</p><p class="body">No speed ramp, no rewind effect. Just reality running the wrong way for 15 seconds, made to be watched twice.</p></div>
+<div class="card"><p class="num">VERSIONS</p><p class="body">Morning hike, GAA match and the to do list, ticked off while everyone else is on the sofa. Only the opening shot changes, so three reels come from one shoot.</p></div>
+<div class="card"><p class="num">WHY IT WORKS</p><p class="body">It flips the story everyone knows. The morning comes first and the night is the payoff, so it stops the scroll and gives Bulmers 0.0 a format it can own.</p></div>
+</div>
+<video class="vid" src="bulmers00/pour_reverse.mp4" poster="bulmers00/pour_still.jpg" autoplay muted loop playsinline aria-label="Cider rising out of a glass of ice back into a Bulmers 0.0 bottle, playing in reverse" style="position:absolute;left:1328px;top:128px;width:464px;height:824px;object-fit:cover;border-radius:8px"></video><img class="vidstill" src="bulmers00/pour_still.jpg" alt="Cider rising out of a glass of ice back into a Bulmers 0.0 bottle, playing in reverse" style="position:absolute;left:1328px;top:128px;width:464px;height:824px;object-fit:cover;border-radius:8px">
+<div class="footer"><span>DWM / BULMERS 0.0</span><span>18</span></div>
+</section>
+<section class="slide" id="gngm-shots" data-transition="push">
+<p class="eyebrow">03 / Great Night, Better Morning · example template · shot list, as seen</p>
+<h2>Reversed. Every shot a gag.</h2>
+<table class="shots">
+<tr><th>#</th><th>Frame</th><th>As seen, playing backwards</th><th>Sound</th></tr>
+<tr><td class="n">01</td><td class="f">The win, Forty Foot</td><td>She flies feet first out of the sea and lands back on the steps, dry. Super: “Better morning.”</td><td class="s">Splash sucked back in</td></tr>
+<tr><td class="n">02</td><td class="f">Kitchen, 07:30</td><td>Coffee climbs out of the mug and back up into the pot.</td><td class="s">Pour, reversed</td></tr>
+<tr><td class="n">03</td><td class="f">Bed, 07:00</td><td>She lies back down, the covers pull up over her, the alarm unrings.</td><td class="s">Chime played backwards</td></tr>
+<tr><td class="n">04</td><td class="f">Front door, taxi</td><td>Key slides out of the lock, she walks backwards into the taxi, it reverses off into the night.</td><td class="s">Door and engine, reversed</td></tr>
+<tr><td class="n">05</td><td class="f">The bar, the cheers</td><td>Glasses pull apart, the laugh rewinds, the bottle lifts back off the table.</td><td class="s">Pub reversed, voices unwinding</td></tr>
+<tr class="mc"><td class="n">06</td><td class="f">Macro, the pour</td><td>Cider leaps out of the glass and back into the zero bottle, ice jumps clear, cap snaps on. Super: “Great night.”</td><td class="s">Fizz and ice crack, reversed</td></tr>
+</table>
+<p class="note" style="margin-top:32px">This is the example template of how the videos will look, shown with a sea swim. The hike, GAA match and to do list versions swap only shot 01. Shots 02 to 06 are shared.</p>
+<div class="footer"><span>DWM / BULMERS 0.0</span><span>19</span></div>
+</section>
+<section class="slide" id="gngm-board" data-transition="magic">
+<p class="eyebrow">03 / Great Night, Better Morning · example template · storyboard</p>
+<h2>Morning back to the night.</h2>
+<div class="board">
+<div class="frame"><img src="bulmers00/gn_jump.jpg" alt="A woman jumping feet first into the sea off stone steps at sunrise, friends cheering"><p class="fnum">01</p><p class="flabel">“Better morning.”</p></div>
+<div class="frame"><img src="bulmers00/frame12.jpg" alt="Hand switching off a 07:00 alarm on a bedside table in morning sun"><p class="fnum">03</p><p class="flabel">The alarm unrings</p></div>
+<div class="frame"><img src="bulmers00/gn_door.jpg" alt="A woman with a suitcase outside a Georgian Dublin front door at dawn, taxi waiting"><p class="fnum">04</p><p class="flabel">Back to the taxi</p></div>
+<div class="frame"><img src="bulmers00/gn_clink.jpg" alt="Aoife and Dara clinking glasses of cider over ice in a pub snug, Bulmers 0.0 bottle on the table"><p class="fnum">05</p><p class="flabel">The cheers pulls apart</p></div>
+<div class="frame"><video class="vid" src="bulmers00/pour_reverse.mp4" poster="bulmers00/pour_still.jpg" autoplay muted loop playsinline aria-label="Cider rising out of a glass of ice back into a Bulmers 0.0 bottle, playing in reverse"></video><img class="vidstill" src="bulmers00/pour_still.jpg" alt="Cider rising out of a glass of ice back into a Bulmers 0.0 bottle, playing in reverse"><p class="fnum">06</p><p class="flabel">“Great night.”</p></div>
+</div>
+<div class="footer"><span>DWM / BULMERS 0.0</span><span>20</span></div>
+</section>
+<section id="look" class="slide light" data-transition="fade">
+<p class="eyebrow">Look and sound</p>
+<h2 style="width:1500px">Warm night, clean morning. The contrast is the story.</h2>
+<div class="spacer"></div>
+<div class="row" style="gap:40px">
+<div class="card"><p class="num">NIGHT</p><h3>Tungsten and practicals</h3><p class="body">Amber light, deep shadow. The same warmth as Sound of Cider and the Christmas work, so the feed reads as one brand.</p></div>
+<div class="card"><p class="num">MORNING</p><h3>Cool, clean daylight</h3><p class="body">Wide and open. Air after the snug. The grade shift tells you the night was worth it before anyone says a word.</p></div>
+<div class="card"><p class="num">PRODUCT</p><h3>Label to lens</h3><p class="body">Whenever the bottle’s in shot, the 0.0 reads. The pour over ice is the recurring signature, macro and sound led.</p></div>
+<div class="card"><p class="num">SOUND</p><h3>Sound led edit</h3><p class="body">Dialogue dry, no wall of music. The pub’s roar against the morning’s quiet does the work.</p></div>
+</div>
+<div class="footer"><span>DWM / BULMERS 0.0</span><span>21</span></div>
+</section>
+<section class="slide" id="production" data-transition="fade">
+<p class="eyebrow">Production</p>
+<h2>Where every shot comes from. One weather day held.</h2>
+<table class="shots">
+<tr><th>Day</th><th>Where</th><th>What we get</th><th>Feeds</th></tr>
+<tr><td class="n">01</td><td class="f">Aoife’s flat, then a Dublin pub</td><td>The Call, every night scene. The bar beat for all five Just the One episodes. The bar ends of the reels.</td><td class="s">01, 02, 03</td></tr>
+<tr><td class="n">02</td><td class="f">Bedroom, kitchen and a Pilates studio</td><td>The Call, every morning scene. The bedroom, kitchen and front door shots for the reels.</td><td class="s">01, 03</td></tr>
+<tr><td class="n">03</td><td class="f">Dublin mornings</td><td>Padel court, Forty Foot, brunch spot, Dublin Airport, ice bath. Reel openers: Howth Head, a GAA pitch, the to do list around town.</td><td class="s">02, 03</td></tr>
+</table>
+<div class="spacer"></div>
+<div class="row" style="gap:48px">
+<div class="card"><p class="num">CREW</p><p class="body">Dillon directs, shoots, edits, grades and sound designs. A second shooter on every day, sound recordist on dialogue days.</p></div>
+<div class="card"><p class="num">CAST</p><p class="body">Two leads per idea, a fresh pair for each idea that runs. Just the One suits creators, a new pair each episode. All over 25.</p></div>
+<div class="card"><p class="num">FROM BULMERS</p><p class="body">Product, branded glassware and a pub partner for Day 01.</p></div>
+</div>
+<div class="footer"><span>DWM / BULMERS 0.0</span><span>22</span></div>
+</section>
+<section id="deliverables" class="slide light" data-transition="fade">
+<p class="eyebrow">Deliverables and timeline</p>
+<h2>What each idea delivers. Live in early March.</h2>
+<table class="shots">
+<tr><th>Idea</th><th>Asset</th><th>Spec</th><th>Count</th></tr>
+<tr><td class="n">01</td><td class="f">The Call</td><td>60s in 9:16, plus a 15s cutdown</td><td class="s">2</td></tr>
+<tr><td class="n">02</td><td class="f">Just the One</td><td>15 to 20s episodes, 9:16</td><td class="s">5</td></tr>
+<tr><td class="n">03</td><td class="f">Great Night, Better Morning</td><td>15s reels, 9:16</td><td class="s">3</td></tr>
+</table>
+<div class="spacer"></div>
+<div class="row" style="gap:40px">
+<div class="card"><p class="num">DECEMBER</p><h3>Sign off</h3><p class="body">Direction and scripts agreed.</p></div>
+<div class="card"><p class="num">JANUARY</p><h3>Clear and cast</h3><p class="body">Copyclear sense check, casting, locations.</p></div>
+<div class="card"><p class="num">FEBRUARY</p><h3>Shoot and cut</h3><p class="body">One and a half to two and a half days on camera, then edit, grade and sound. Finals to Copyclear.</p></div>
+<div class="card"><p class="num">MARCH</p><h3>Live</h3><p class="body">Rolled out across March alongside TV, outdoor and the Jailbird influencer push.</p></div>
+</div>
+<div class="footer"><span>DWM / BULMERS 0.0</span><span>23</span></div>
+</section>
+<section class="slide" id="pricing" data-transition="fade">
+<p class="eyebrow">Investment · each idea priced on its own · ex VAT</p>
+<h2>Each idea stands on its own.</h2>
+<div class="row" style="gap:48px">
+<div class="card"><p class="num">01 · THE CALL</p><p class="big acidtext">€7,025</p><p class="body">1.5 shoot days with a second shooter: a pub night and a Pilates morning, all in Dublin. Script and casting. 60s hero at Signature and a 15s cutdown, both 9:16. Paid social licence. 16:9 master €500 on request.</p></div>
+<div class="card"><p class="num">02 · JUST THE ONE</p><p class="big acidtext">€7,525</p><p class="body">2.5 shoot days: one bar night, then five Dublin mornings across a day and a half. Five episodes at Craft. Paid social licence.</p></div>
+<div class="card"><p class="num">03 · GREAT NIGHT, BETTER MORNING</p><p class="big acidtext">€4,725</p><p class="body">1.5 shoot days, all in Dublin. Three 15s reversed reels at Craft. Paid social licence.</p></div>
+</div>
+<div class="spacer"></div>
+<p class="note">Want a second idea later? It can ride on the same shoot days, so it comes in well under its standalone price. We’d requote it on the day count.</p>
+<p class="small dim" style="margin-top:24px">Not included: talent fees, sound recordist at cost, location hire, travel outside Dublin at €0.40/km. 50% deposit confirms dates, balance 30 days from delivery. Two revision rounds included.</p>
+<div class="footer"><span>DWM / BULMERS 0.0</span><span>24</span></div>
+</section>
+<section class="slide" id="next" data-transition="fade">
+<p class="eyebrow">Next steps</p>
+<h2>Four things to get us moving.</h2>
+<div class="rules">
+<div class="rule"><span class="num">01</span><p class="txt">Pick the idea.<br><span class="dim">The Call, Just the One or Great Night, Better Morning.</span></p></div>
+<div class="rule"><span class="num">02</span><p class="txt">A Copyclear sense check on the mornings.<br><span class="dim">Before we cast, so nothing is rewritten in March.</span></p></div>
+<div class="rule"><span class="num">03</span><p class="txt">Product, branded glassware and a pub partner for the bar night.</p></div>
+<div class="rule" style="border-bottom:2px solid #33322f"><span class="num">04</span><p class="txt">Does Jailbird want Just the One as a public excuse drive?</p></div>
+</div>
+<div class="footer"><span>DWM / BULMERS 0.0</span><span>25</span></div>
+</section>
+<section class="slide" id="close" style="justify-content:flex-end">
+<div class="vf tl"></div>
+<div class="vf tr"></div>
+<div class="vf bl"></div>
+<div class="vf br"></div>
+<x-shape kind="ellipse" class="dot" style="background:#ff3b30;left:946px;top:526px"></x-shape>
+<p class="eyebrow">Digital Wine Media</p>
+<h1>Let’s shoot.</h1>
+<p class="lede dim fadein" style="margin-top:40px">Dillon Ward · digitalwinemedia@gmail.com · +353 87 339 4027</p>
+<div class="footer" style="left:176px;width:1568px"><span>DIGITALWINEMEDIA-PROG.GITHUB.IO</span><span>26</span></div>
+</section>
+
+</div>
+<div id="ui"><span id="count"></span><button id="prev" aria-label="Previous slide">&larr;</button><button id="next" aria-label="Next slide">&rarr;</button></div>
+<script>
+const S=[...document.querySelectorAll('section.slide')];let i=0;
+const stage=document.getElementById('stage');
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+k+')';}
+function go(n){n=Math.max(0,Math.min(S.length-1,n));S[i].classList.remove('on');i=n;void S[i].offsetWidth;S[i].classList.add('on');document.getElementById('count').textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));}
+addEventListener('resize',fit);fit();
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1)}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1)});
+document.getElementById('next').onclick=()=>go(i+1);document.getElementById('prev').onclick=()=>go(i-1);
+stage.addEventListener('click',e=>{go(e.clientX>innerWidth/2?i+1:i-1)});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)go(d<0?i+1:i-1);tx=null});
+const h=parseInt(location.hash.slice(1));S[0].classList.add('on');go(isNaN(h)?0:h-1);
+</script>
+</body></html>
